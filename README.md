@@ -433,10 +433,11 @@ The team combines two Computer Science and Engineering members with two Biotechn
 
 | Name | Discipline | Profile |
 |---|---|---|
+| [Insert name] | Biotechnology | [Insert link] |
 | [Insert name] | Computer Science and Engineering | [Insert link] |
 | [Insert name] | Computer Science and Engineering | [Insert link] |
-| [Insert name] | Biotechnology | [Insert link] |
-| [Insert name] | Biotechnology | [Insert link] |
+| [Insert name] | Computer Science and Engineering | [Insert link] |
+
 
 ## Disclaimer
 
