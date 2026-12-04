@@ -12,7 +12,7 @@ PharmaFlow transforms fragmented pharmaceutical procurement documentation into s
 
 | Resource | Link |
 |---|---|
-| Live Frontend Prototype | https://pharma-flow-elysyn.vercel.app |
+| Live Frontend Prototype | [pharma-flow-elysyn.vercel.app](https://pharma-flow-elysyn.vercel.app) |
 | Pitch Video (YouTube) | [Insert YouTube URL] |
 | Pitch Deck (Google Drive) | [Insert Google Drive URL] |
 
@@ -88,17 +88,47 @@ PharmaFlow is not a marketplace, lender, loan-approval engine or bank replacemen
 
 ## How It Works
 
+> **Try it live:** [pharma-flow-elysyn.vercel.app](https://pharma-flow-elysyn.vercel.app)
+>
+> Enter the Manufacturer Portal to follow layers 1 and 2 below, then switch to the Financial Institution Portal for layer 3.
+
+### Workflow at a Glance
+
 ```mermaid
-flowchart LR
-    A[Manufacturer] --> B[Procurement Case]
-    B --> C[Document Submission]
-    C --> D[Structured Information]
-    D --> E[PharmaBridge Checks]
-    E --> F[Procurement Readiness Assessment]
-    F --> G[Consolidated Dossier]
-    G --> H[Financial Institution Review]
-    H --> I[Independent Financing Decision]
+%%{init: {'theme':'base','themeVariables':{'fontSize':'17px','primaryColor':'#DCEBE3','primaryBorderColor':'#167C68','primaryTextColor':'#253C38','lineColor':'#167C68','clusterBkg':'#F7F8F2','clusterBorder':'#70B9A6'},'flowchart':{'nodeSpacing':60,'rankSpacing':90,'curve':'basis','padding':24}}}%%
+flowchart TB
+    subgraph L1["LAYER 1 · MANUFACTURER SUBMISSION"]
+        direction LR
+        A["Manufacturer<br/>API importer"] --> B["Procurement Case<br/>API, supplier, quantity, value"] --> C["Document Submission<br/>PO · CoA · GMP · DGDA · Supporting"]
+    end
+    subgraph L2["LAYER 2 · PHARMAFLOW PLATFORM AND PHARMABRIDGE"]
+        direction LR
+        D["Structured Information<br/>Extracted fields (simulated)"] --> E["PharmaBridge Checks<br/>Completeness · Specification · Consistency"] --> F["Procurement Readiness Assessment<br/>Weighted illustrative score"] --> G["Consolidated Dossier<br/>Shareable procurement record"]
+    end
+    subgraph L3["LAYER 3 · FINANCIAL INSTITUTION REVIEW"]
+        direction LR
+        H["Bank Reviewer<br/>Opens the dossier"] --> I["Review Actions<br/>Comments · status · document requests"] --> J["Independent Financing Decision<br/>Made only by the bank"]
+    end
+    L1 --> L2
+    L2 --> L3
+    L3 -. "Clarification request" .-> L1
+    classDef mf fill:#DCEBE3,stroke:#167C68,color:#253C38
+    classDef pf fill:#FFFFFF,stroke:#167C68,color:#253C38
+    classDef bk fill:#F6EAD0,stroke:#D8B979,color:#253C38
+    classDef dec fill:#D8B979,stroke:#253C38,color:#253C38
+    class A,B,C mf
+    class D,E,F,G pf
+    class H,I bk
+    class J dec
 ```
+
+| Layer | Who acts | What happens |
+|---|---|---|
+| 1. Manufacturer Submission | Manufacturer | Creates the case and submits the required documents. |
+| 2. PharmaFlow Platform and PharmaBridge | PharmaFlow | Organizes fields, runs document-based checks, produces the readiness assessment and builds the dossier. |
+| 3. Financial Institution Review | Bank reviewer | Reviews the dossier, comments and requests clarification. The bank alone makes the financing decision. |
+
+The dotted arrow shows the clarification loop: a bank request returns to the manufacturer, who supplies the document and resubmits.
 
 | Stage | Description |
 |---|---|
@@ -433,11 +463,10 @@ The team combines two Computer Science and Engineering members with two Biotechn
 
 | Name | Discipline | Profile |
 |---|---|---|
+| [Insert name] | Computer Science and Engineering | [Insert link] |
+| [Insert name] | Computer Science and Engineering | [Insert link] |
 | [Insert name] | Biotechnology | [Insert link] |
-| [Insert name] | Computer Science and Engineering | [Insert link] |
-| [Insert name] | Computer Science and Engineering | [Insert link] |
-| [Insert name] | Computer Science and Engineering | [Insert link] |
-
+| [Insert name] | Biotechnology | [Insert link] |
 
 ## Disclaimer
 
