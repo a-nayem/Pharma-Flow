@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>PharmaFlow Prototype · ELYSYN</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:light;--iv:#F7F8F2;--em:#167C68;--tl:#70B9A6;--mt:#DCEBE3;--gd:#D8B979;--fo:#253C38;--bd:#dde5de;--mu:#5f726d;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html,body{margin:0}
+body{background:var(--iv);color:var(--fo);font:14px/1.5 Inter,system-ui,-apple-system,sans-serif}
+h1{font-size:24px;margin:0 0 4px;font-weight:650}h2{font-size:15px;margin:0 0 10px;font-weight:600}p{margin:0 0 8px}
+.mu{color:var(--mu)}.sm{font-size:12px}
+.card{background:#fff;border:1px solid var(--bd);border-radius:12px;padding:18px;box-shadow:0 1px 3px rgba(37,60,56,.05)}
+.btn{background:var(--em);color:#fff;border:0;border-radius:8px;padding:9px 16px;font:inherit;font-weight:550;cursor:pointer;transition:background .15s}
+.btn:hover{background:#12685a}.btn.sec{background:#fff;color:var(--em);border:1px solid var(--em)}.btn.sec:hover{background:var(--mt)}
+.btn.gold{background:var(--gd);color:var(--fo)}.btn.sm{padding:5px 11px;font-size:12px}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--em);outline-offset:2px}
+.chip{display:inline-block;padding:2px 10px;border-radius:99px;font-size:12px;font-weight:600;white-space:nowrap}
+.ok{background:var(--mt);color:#0f5e4f}.warn{background:#f6ead0;color:#7a5a14}.flag{background:#f4dcd5;color:#8a3524}.nt{background:#eceee8;color:var(--mu)}
+.app{display:grid;grid-template-columns:232px 1fr;min-height:100vh}
+.side{background:#fff;border-right:1px solid var(--bd);padding:18px 12px;position:sticky;top:0;height:100vh;display:flex;flex-direction:column;gap:2px}
+.logo{font-weight:700;font-size:18px;padding:4px 10px 16px;color:var(--em)}.logo i{font-style:normal;color:var(--gd)}
+.nav{background:none;border:0;text-align:left;padding:9px 12px;border-radius:8px;font:inherit;color:var(--fo);cursor:pointer}
+.nav:hover{background:var(--iv)}.nav.on{background:var(--mt);color:#0f5e4f;font-weight:600}
+.main{min-width:0}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:14px 28px;border-bottom:1px solid var(--bd)}
+.sim{background:#f6ead0;color:#7a5a14;font-size:12px;font-weight:600;padding:3px 10px;border-radius:99px}
+.page{padding:24px 28px;max-width:1180px}
+.g2,.g3,.g4{display:grid;gap:16px;margin-bottom:16px}.g2{grid-template-columns:1fr 1fr}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}
+.stat b{display:block;font-size:28px;font-weight:650}
+.tw{overflow-x:auto}table{width:100%;border-collapse:collapse}th{text-align:left;font-size:12px;color:var(--mu);font-weight:600;padding:8px 10px;border-bottom:1px solid var(--bd)}td{padding:11px 10px;border-bottom:1px solid #eef2ee}
+tr.row{cursor:pointer}tr.row:hover td{background:var(--iv)}
+input,select,textarea{font:inherit;color:var(--fo);border:1px solid var(--bd);border-radius:8px;padding:8px 10px;width:100%;background:#fff}
+label{display:block;font-size:12px;font-weight:600;color:var(--mu);margin-bottom:4px}
+.f{margin-bottom:12px}
+.bar{height:8px;background:var(--mt);border-radius:9px;overflow:hidden}.bar i{display:block;height:100%;background:var(--em);border-radius:9px}
+.drop{border:2px dashed var(--tl);border-radius:12px;padding:26px;text-align:center;background:var(--iv);cursor:pointer}.drop:hover{background:var(--mt)}
+.find{border-left:4px solid var(--tl);padding:12px 14px;margin-bottom:10px;background:#fff;border-radius:0 10px 10px 0;border-top:1px solid var(--bd);border-right:1px solid var(--bd);border-bottom:1px solid var(--bd)}
+.find.warn{border-left-color:var(--gd)}.find.flag{border-left-color:#b4533f}.find.warn,.find.flag{background:#fff}
+.note{background:#fbf4e3;border:1px solid var(--gd);border-radius:10px;padding:12px 14px;font-size:13px}
+.bb{background:linear-gradient(120deg,var(--em),#0f5e4f);color:#fff;border-radius:12px;padding:18px 20px;margin-bottom:16px}
+.hero{max-width:980px;margin:0 auto;padding:56px 24px}
+.hero h1{font-size:44px;line-height:1.1;margin:10px 0 12px}
+.steps{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin:30px 0}
+.step{background:#fff;border:1px solid var(--bd);border-radius:12px;padding:14px;position:relative}.step b{color:var(--gd);font-size:20px}
+.doc{background:#fff;border:1px solid var(--bd);border-radius:8px;min-height:360px;padding:26px}
+.ln{height:9px;background:#e6ece6;border-radius:5px;margin:11px 0}
+.hi{background:#f6ead0;border-radius:5px;height:14px;margin:11px 0;width:60%}
+.rowf{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid #eef2ee;flex-wrap:wrap}
+.bars{display:flex;align-items:flex-end;gap:10px;height:140px}.bars div{flex:1;background:var(--tl);border-radius:5px 5px 0 0;position:relative}.bars div span{position:absolute;bottom:-20px;left:0;right:0;text-align:center;font-size:11px;color:var(--mu)}
+@media(max-width:900px){.app{grid-template-columns:1fr}.side{position:static;height:auto;flex-direction:row;overflow-x:auto;padding:10px}.logo{padding:8px 10px}.g2,.g3,.g4,.steps{grid-template-columns:1fr 1fr}.page,.top{padding-left:16px;padding-right:16px}}
+@media(max-width:560px){.g2,.g3,.g4,.steps{grid-template-columns:1fr}.hero h1{font-size:32px}}
+@media print{.side,.top,.noprint{display:none!important}.app{display:block}}
+</style></head>
+<body><div id="root"></div>
+<script>
+const C=[
+{id:'PF-2026-001',mf:'Bengal Therapeutics Ltd.',api:'Paracetamol',sup:'Meridian API Exports',or:'India',q:'5,000 kg',v:'USD 42,500',s:86,st:'Submitted for Review',d:'03 Dec 2026'},
+{id:'PF-2026-002',mf:'NovaMed Laboratories',api:'Metformin Hydrochloride',sup:'EastBridge Chemicals',or:'China',q:'2,500 kg',v:'USD 31,000',s:72,st:'Requires Attention',d:'28 Nov 2026'},
+{id:'PF-2026-003',mf:'Zenith Pharmaceuticals',api:'Amoxicillin Trihydrate',sup:'Apex BioMaterials',or:'India',q:'1,200 kg',v:'USD 38,000',s:94,st:'Under Review',d:'30 Nov 2026'},
+{id:'PF-2026-004',mf:'Bengal Therapeutics Ltd.',api:'Omeprazole',sup:'Meridian API Exports',or:'India',q:'800 kg',v:'USD 27,500',s:61,st:'Draft',d:'01 Dec 2026'}];
+const DOCS0=()=>[{c:'Purchase Order',n:'PO_PF-2026-001.pdf',s:'ok'},{c:'Certificate of Analysis',n:'CoA_B-2026-014.pdf',s:'ok'},{c:'Supplier GMP Certificate',n:'GMP_Meridian.pdf',s:'review'},{c:'DGDA Approval',n:'DGDA_Import_Permit.pdf',s:'ok'},{c:'Other Supporting Documents',n:'',s:'missing'}];
+const fresh=()=>({portal:null,view:'land',docs:DOCS0(),cur:0,sel:0,ex:{},gen:false,shared:true,rs:'Submitted for Review',hist:[['03 Dec 2026','Dossier submitted by Bengal Therapeutics Ltd. (simulated)']],cmt:[],cases:C.map(x=>({...x})),flt:'All',srt:'score',q:''});
+let S=fresh();
+const MN=[['m-dash','Dashboard'],['m-new','New Case'],['m-docs','Document Center'],['m-bridge','PharmaBridge'],['m-ready','Readiness'],['m-dossier','Dossier'],['an','Analytics']];
+const BN=[['b-dash','Dossier Queue'],['b-review','Case Review'],['an','Analytics']];
+const T={'m-dash':'Manufacturer Dashboard','m-new':'New Procurement Case','m-docs':'Document Upload Center','m-ex':'Extraction Preview','m-bridge':'PharmaBridge Analysis','m-ready':'Procurement Readiness','m-dossier':'Procurement Dossier','b-dash':'Dossier Queue','b-review':'Dossier Review','an':'Analytics'};
+const chip=s=>{const m={ok:['ok','Complete'],review:['warn','Needs review'],missing:['flag','Missing']}[s];return `<span class="chip ${m[0]}">${m[1]}</span>`};
+const stc=s=>({'Submitted for Review':'nt','Requires Attention':'warn','Under Review':'ok','Draft':'nt','Clarification Requested':'warn','Review Completed':'ok'}[s]||'nt');
+const stch=s=>`<span class="chip ${stc(s)}">${s}</span>`;
+const score=()=>S.docs[4].s=='ok'?90:86;
+const F=()=>{const d=S.docs;return[
+{st:'ok',t:'API name is consistent across the Purchase Order and CoA',why:'Paracetamol appears on both documents with matching grade references.',src:1,nx:'No action needed.'},
+{st:'ok',t:'Required CoA fields are present',why:'Batch number, test parameters and issue date were all found in the extracted fields.',src:1,nx:'No action needed.'},
+{st:'warn',t:'Supplier GMP document expiry date requires review',why:'The GMP certificate expires on 28 Dec 2026 which is close to the expected shipment date.',src:2,nx:'Ask the supplier to confirm renewal status.'},
+d[4].s=='ok'?{st:'ok',t:'Supporting documents complete',why:'The additional supporting document was received and organized into the dossier.',src:4,nx:'No action needed.'}:{st:'warn',t:'One supporting document is missing',why:'The checklist expects an additional supporting procurement record.',src:4,nx:'Upload the supporting record in the Document Center.'},
+{st:'flag',t:'PO quantity differs from the supporting procurement record',why:'The Purchase Order lists 5,000 kg while the supporting record lists 4,800 kg.',src:0,nx:'Reconcile the figures with the supplier and re-upload the corrected document.'}]};
+const fc=s=>`<span class="chip ${s}">${{ok:'PASS',warn:'WARNING',flag:'FLAG'}[s]}</span>`;
+const disc='Document-based assessment only. Not a credit score, financing approval or laboratory quality certification.';
+
+function shell(inner){
+ const nav=S.portal=='bank'?BN:MN;const act=S.view=='m-ex'?'m-docs':S.view;
+ return `<div class="app"><aside class="side"><div class="logo">Pharma<i>Flow</i></div>
+ ${nav.map(n=>`<button class="nav ${act==n[0]?'on':''}" data-a="go" data-p="${n[0]}">${n[1]}</button>`).join('')}
+ <div style="flex:1"></div><button class="nav" data-a="reset">Reset demo data</button><button class="nav" data-a="go" data-p="land">Welcome screen</button></aside>
+ <div class="main"><div class="top"><div><b>${T[S.view]}</b><div class="mu sm">${S.portal=='bank'?'Aurum Commercial Bank (fictional)':'Bengal Therapeutics Ltd. (fictional)'}</div></div>
+ <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><span class="sim">SIMULATED DEMO DATA</span><button class="btn sec sm" data-a="switch">Switch to ${S.portal=='bank'?'Manufacturer':'Bank'} portal</button></div></div>
+ <div class="page">${inner}</div></div></div>`}
+
+const V={
+land(){return `<div class="hero"><div class="logo" style="font-size:22px;padding:0">Pharma<i>Flow</i></div>
+ <h1>Structured procurement dossiers for pharmaceutical trade-finance due diligence</h1>
+ <p class="mu" style="max-width:640px;font-size:16px">PharmaFlow organizes fragmented API procurement documents into explainable dossiers. PharmaBridge adds document-based scientific checks. Banks keep every financing decision.</p>
+ <div style="display:flex;gap:12px;margin:22px 0;flex-wrap:wrap"><button class="btn" data-a="portal" data-p="mf">Enter Manufacturer Portal</button><button class="btn sec" data-a="portal" data-p="bank">Enter Financial Institution Portal</button></div>
+ <div class="steps">${[['1','Submit','PO, CoA, GMP and DGDA documents'],['2','Extract','Key fields organized (simulated OCR)'],['3','PharmaBridge','Specification and consistency checks'],['4','Readiness','Explainable 0 to 100 dossier score'],['5','Bank review','Independent due diligence']].map(s=>`<div class="step"><b>${s[0]}</b><div><b style="font-size:14px;color:var(--fo)">${s[1]}</b></div><div class="mu sm">${s[2]}</div></div>`).join('')}</div>
+ <div class="note">ELYSYN · Aethermind 2026 · Frontend-only pitch prototype. All companies, documents and results are fictional. No OCR, AI or backend is running.</div></div>`},
+'m-dash'(){const c=S.cases;const n=k=>c.filter(x=>x.st==k).length;
+ const ban=S.rs=='Clarification Requested'?`<div class="bb"><b>Bank request: additional documentation</b><p style="margin:4px 0 12px">Aurum Commercial Bank asked for a supporting procurement record on PF-2026-001.</p><button class="btn gold" data-a="respond">Upload and respond</button></div>`:'';
+ return `${ban}<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:16px"><div><h1>Welcome back</h1><span class="mu">Track procurement cases and dossier readiness.</span></div><button class="btn" data-a="go" data-p="m-new">+ New Procurement Case</button></div>
+ <div class="g4">${[['Total cases',c.length],['Drafts',n('Draft')],['Submitted',n('Submitted for Review')+n('Under Review')],['Need attention',n('Requires Attention')]].map(s=>`<div class="card stat"><span class="mu sm">${s[0]}</span><b>${s[1]}</b></div>`).join('')}</div>
+ <div class="card"><h2>Recently updated cases</h2><div class="tw"><table><tr><th>Case</th><th>API</th><th>Supplier</th><th>Readiness</th><th>Status</th></tr>
+ ${c.map((x,i)=>`<tr class="row" data-a="open" data-p="${i}"><td><b>${x.id}</b><div class="mu sm">${x.mf}</div></td><td>${x.api}</td><td>${x.sup}</td><td><b>${i==0?score():x.s}</b>/100</td><td>${stch(i==0?S.rs:x.st)}</td></tr>`).join('')}</table></div></div>`},
+'m-new'(){const f=(l,v='',t='text')=>`<div class="f"><label>${l}</label><input type="${t}" value="${v}"></div>`;
+ return `<h1>Create a procurement case</h1><p class="mu">Step 1 of 2 · Case details</p><div class="g2"><div class="card"><h2>Procurement</h2>${f('Case title','Paracetamol import, Q1 2027')}${f('Manufacturer name','Bengal Therapeutics Ltd.')}${f('API name','Paracetamol')}${f('Supplier name','Meridian API Exports')}${f('Country of origin','India')}${f('Purchase order number','PF-2026-005')}</div>
+ <div class="card"><h2>Quantity and value</h2>${f('Quantity','3,000')}<div class="f"><label>Unit</label><select><option>kg</option><option>MT</option></select></div>${f('Estimated procurement value','28,000')}<div class="f"><label>Currency</label><select><option>USD</option><option>EUR</option></select></div>${f('Intended import purpose','Domestic tablet manufacturing')}${f('Expected shipment date','2027-01-20','date')}<button class="btn" data-a="create">Save and continue to documents</button></div></div>`},
+'m-docs'(){const d=S.docs,done=d.filter(x=>x.s!='missing').length;
+ return `<div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px"><div><h1>Document Upload Center</h1><p class="mu">Case ${S.cases[S.cur].id} · documents are organized into one procurement dossier.</p></div><div style="min-width:200px"><span class="sm mu">${done} of 5 checklist items received</span><div class="bar"><i style="width:${done*20}%"></i></div></div></div>
+ <div class="drop" data-a="addDoc"><b>Drag and drop files here or click to browse</b><div class="mu sm">Frontend demo: adds a sample file. Nothing is uploaded to a server.</div></div><br>
+ <div class="card"><h2>Required documents</h2>${d.map((x,i)=>`<div class="rowf"><div><b>${x.c}</b><div class="mu sm">${x.n?x.n+' · PDF':'Not uploaded'}</div></div><div style="display:flex;gap:8px;align-items:center">${chip(x.s)}${x.n?`<button class="btn sec sm" data-a="ex" data-p="${i}">Open extraction</button><button class="btn sec sm" data-a="rm" data-p="${i}">Remove</button>`:`<button class="btn sm" data-a="add" data-p="${i}">Add sample file</button>`}</div></div>`).join('')}</div>`},
+'m-ex'(){const x=S.docs[S.sel];if(!x.n)return `<div class="card"><h2>No document selected</h2><p class="mu">Upload a file first.</p><button class="btn" data-a="go" data-p="m-docs">Back to documents</button></div>`;
+ const fl=[['Document Type',x.c],['API Name','Paracetamol'],['Supplier','Meridian API Exports'],['Country','India'],['PO Number','PF-2026-001'],['Quantity','5,000 kg'],['Batch Reference','B-2026-014'],['Issue Date','02 Oct 2026'],['Expiry Date',x.s=='review'?'28 Dec 2026':'30 Sep 2028']];
+ return `<div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px"><div><h1>${x.c}</h1><p class="mu">${x.n}</p></div><span class="chip ok" style="align-self:flex-start">Extraction complete (simulated)</span></div>
+ <div class="g2"><div class="doc"><b>${x.c.toUpperCase()}</b><div class="ln" style="width:80%"></div><div class="ln"></div><div class="hi"></div><div class="ln" style="width:70%"></div><div class="ln"></div><div class="hi" style="width:45%"></div><div class="ln" style="width:90%"></div><div class="ln" style="width:55%"></div><p class="mu sm" style="margin-top:20px">Document placeholder. Highlighted bars mark where fields were found.</p></div>
+ <div class="card"><h2>Extracted fields</h2>${fl.map(f=>`<div class="f"><label>${f[0]}</label><input data-a="edit" data-p="${S.sel}|${f[0]}" value="${S.ex[S.sel+'|'+f[0]]??f[1]}"></div>`).join('')}<p class="mu sm">Demonstration of the proposed OCR and AI-assisted extraction. Edits stay in this browser session.</p><button class="btn" data-a="go" data-p="m-bridge">Run PharmaBridge analysis</button></div></div>`},
+'m-bridge'(){const f=F();return `<div class="bb"><b style="font-size:18px">PharmaBridge</b> · scientific procurement intelligence<p style="margin:6px 0 0;opacity:.9">${f.filter(x=>x.st=='ok').length} passed · ${f.filter(x=>x.st=='warn').length} warnings · ${f.filter(x=>x.st=='flag').length} flagged. Findings are document-based and recommend human review.</p></div>
+ <div class="g3">${[['Completeness checks','Required documents and fields'],['Specification comparison','Against configured reference requirements'],['Cross-document consistency','PO, CoA and supporting records']].map(s=>`<div class="card"><b>${s[0]}</b><div class="mu sm">${s[1]}</div></div>`).join('')}</div>
+ ${f.map(x=>`<div class="find ${x.st}"><div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">${fc(x.st)}<b>${x.t}</b></div><p class="mu" style="margin:6px 0">${x.why}</p><div class="sm"><b>Source:</b> ${S.docs[x.src].c} · <b>Next step:</b> ${x.nx}</div>${x.st!='ok'||x.src<4?`<button class="btn sec sm" style="margin-top:8px" data-a="${S.docs[x.src].n?'ex':'go'}" data-p="${S.docs[x.src].n?x.src:'m-docs'}">View source document</button>`:''}</div>`).join('')}
+ <div class="note">Specification comparison is not proof of actual product quality. No laboratory testing is performed.</div>`},
+'m-ready'(){const s=score(),cats=[['Document completeness',S.docs[4].s=='ok'?100:95],['Specification consistency',90],['Supplier documentation',80],['Procurement information',75]],off=(326.7*(1-s/100)).toFixed(1);
+ const iss=F().filter(x=>x.st!='ok');
+ return `<div class="g2"><div class="card" style="text-align:center"><svg width="170" height="170" viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" fill="none" stroke="#DCEBE3" stroke-width="10"/><circle cx="60" cy="60" r="52" fill="none" stroke="#167C68" stroke-width="10" stroke-linecap="round" stroke-dasharray="326.7" stroke-dashoffset="${off}" transform="rotate(-90 60 60)"/><text x="60" y="64" text-anchor="middle" font-size="28" font-weight="700" fill="#253C38">${s}</text><text x="60" y="80" text-anchor="middle" font-size="9" fill="#5f726d">out of 100</text></svg><div><span class="chip ok">Substantially ready</span></div><p class="mu sm" style="margin-top:10px">Illustrative score for case ${S.cases[0].id}.</p></div>
+ <div class="card"><h2>Category breakdown</h2>${cats.map(c=>`<div style="margin-bottom:14px"><div style="display:flex;justify-content:space-between"><span>${c[0]}</span><b>${c[1]}%</b></div><div class="bar"><i style="width:${c[1]}%"></i></div></div>`).join('')}</div></div>
+ <div class="card"><h2>Outstanding issues</h2>${iss.map(x=>`<div class="rowf"><div>${fc(x.st)} <b>${x.t}</b><div class="mu sm">${x.nx}</div></div><button class="btn sec sm" data-a="go" data-p="m-bridge">View in analysis</button></div>`).join('')||'<p class="mu">No outstanding issues.</p>'}</div><br>
+ <div class="note"><b>How to read this score:</b> it measures completeness and consistency of the procurement dossier. ${disc}</div>`},
+'m-dossier'(){const c=S.cases[0];const r=(a,b)=>`<div class="rowf" style="padding:7px 0"><span class="mu">${a}</span><b>${b}</b></div>`;
+ return `<div class="noprint" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:16px"><div><h1>Procurement Dossier</h1><p class="mu">Consolidated view that can be shared with a financial institution.</p></div><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" data-a="gen">${S.gen?'Regenerate':'Generate Dossier'}</button>${S.gen?'<button class="btn sec" data-a="print">Print layout</button>':''}<button class="btn gold" data-a="share">${S.rs=='Submitted for Review'||S.rs=='Under Review'?'Shared with bank':'Share with Aurum Commercial Bank'}</button></div></div>
+ ${S.gen?`<div class="card"><div style="display:flex;justify-content:space-between;flex-wrap:wrap"><div><b style="font-size:18px">PharmaFlow Procurement Dossier</b><div class="mu sm">Ref ${c.id} · Generated 05 Dec 2026 (frontend preview, simulated data)</div></div>${stch(S.rs)}</div><hr style="border:0;border-top:1px solid var(--bd);margin:14px 0">
+ <div class="g2"><div><h2>Manufacturer and supplier</h2>${r('Manufacturer',c.mf)}${r('Supplier',c.sup)}${r('Country of origin',c.or)}</div><div><h2>Procurement</h2>${r('API',c.api)}${r('Quantity',c.q)}${r('Value',c.v)}${r('Submitted',c.d)}</div></div>
+ <h2>Document checklist</h2>${S.docs.map(d=>`<div class="rowf" style="padding:6px 0"><span>${d.c}</span>${chip(d.s)}</div>`).join('')}
+ <h2 style="margin-top:14px">PharmaBridge findings</h2>${F().map(x=>`<div style="padding:4px 0">${fc(x.st)} ${x.t}</div>`).join('')}
+ <h2 style="margin-top:14px">Readiness</h2><p><b>${score()}/100</b> · ${disc}</p></div>`:`<div class="card"><p class="mu">Select Generate Dossier to preview the consolidated document. No PDF backend exists in this prototype.</p></div>`}`},
+'b-dash'(){return `<h1>Dossier Queue</h1><p class="mu">Dossiers received from manufacturers. Financing decisions remain with your institution.</p>
+ <div class="g4">${[['Received',S.cases.length-1],['Pending review',S.cases.filter(x=>['Submitted for Review','Requires Attention'].includes(x.st)).length],['Clarifications',S.rs=='Clarification Requested'?1:0],['Avg readiness',Math.round(S.cases.reduce((a,x)=>a+x.s,0)/4)]].map(s=>`<div class="card stat"><span class="mu sm">${s[0]}</span><b>${s[1]}</b></div>`).join('')}</div>
+ <div class="card"><div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px"><input style="flex:2;min-width:160px" placeholder="Search manufacturer or API" data-a="q" value="${S.q}"><select data-a="flt" style="flex:1;min-width:140px">${['All','Submitted for Review','Under Review','Requires Attention','Draft'].map(o=>`<option ${S.flt==o?'selected':''}>${o}</option>`).join('')}</select><select data-a="srt" style="flex:1;min-width:130px"><option value="score" ${S.srt=='score'?'selected':''}>Sort: readiness</option><option value="date" ${S.srt=='date'?'selected':''}>Sort: case ID</option></select></div>
+ <div class="tw"><table><thead><tr><th>Manufacturer</th><th>API</th><th>Submitted</th><th>Readiness</th><th>Status</th></tr></thead><tbody id="tb">${rows()}</tbody></table></div></div>`},
+'b-review'(){const c=S.cases[S.cur];const f=F();const r=(a,b)=>`<div class="rowf" style="padding:6px 0"><span class="mu">${a}</span><b>${b}</b></div>`;
+ return `<div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px"><div><h1>${c.id} · ${c.api}</h1><p class="mu">${c.mf}</p></div>${stch(S.cur==0?S.rs:c.st)}</div>
+ <div class="g2"><div class="card"><h2>Procurement and supplier</h2>${r('Supplier',c.sup)}${r('Origin',c.or)}${r('Quantity',c.q)}${r('Value',c.v)}<h2 style="margin-top:14px">Supporting documents</h2>${S.docs.map(d=>`<div class="rowf" style="padding:6px 0"><span>${d.c}</span>${chip(d.s)}</div>`).join('')}</div>
+ <div class="card"><h2>Readiness assessment</h2><p style="font-size:30px;font-weight:700;margin:0">${S.cur==0?score():c.s}<span class="mu" style="font-size:14px"> / 100</span></p><div class="bar"><i style="width:${S.cur==0?score():c.s}%"></i></div><p class="mu sm" style="margin-top:8px">${disc}</p><h2 style="margin-top:14px">PharmaBridge findings</h2>${f.map(x=>`<div style="padding:4px 0">${fc(x.st)} <span class="sm">${x.t}</span></div>`).join('')}</div></div>
+ <div class="g2"><div class="card"><h2>Reviewer actions</h2><textarea id="cm" rows="3" placeholder="Add a review comment"></textarea><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"><button class="btn sm" data-a="cmt">Add comment</button><button class="btn sec sm" data-a="stat" data-p="Under Review">Mark Under Review</button><button class="btn sec sm" data-a="req">Request additional documentation</button><button class="btn sec sm" data-a="stat" data-p="Review Completed">Mark Review Completed</button></div><p class="mu sm" style="margin-top:10px">PharmaFlow never approves or rejects financing. Your institution conducts due diligence and decides.</p></div>
+ <div class="card"><h2>Review history</h2>${[...S.cmt.map(x=>['Just now','Reviewer comment: '+x]),...S.hist].map(h=>`<div class="rowf" style="padding:7px 0"><span>${h[1]}</span><span class="mu sm">${h[0]}</span></div>`).join('')}</div></div>`},
+an(){const b=(a)=>`<div class="bars" style="margin-bottom:30px">${a.map(x=>`<div style="height:${x[1]}%"><span>${x[0]}</span></div>`).join('')}</div>`;
+ return `<h1>Analytics</h1><p class="mu">All figures are simulated demonstration data.</p><div class="g2"><div class="card"><h2>Procurement case volume</h2>${b([['Jul',30],['Aug',45],['Sep',40],['Oct',70],['Nov',85],['Dec',60]])}</div><div class="card"><h2>Document completion trend (%)</h2>${b([['Jul',62],['Aug',68],['Sep',74],['Oct',81],['Nov',88],['Dec',92]])}</div></div>
+ <div class="g2"><div class="card"><h2>Common missing categories</h2>${[['Other supporting docs',58],['GMP expiry info',34],['DGDA reference',18]].map(c=>`<div style="margin-bottom:12px"><div style="display:flex;justify-content:space-between"><span>${c[0]}</span><b>${c[1]}%</b></div><div class="bar"><i style="width:${c[1]}%"></i></div></div>`).join('')}</div>
+ <div class="card"><h2>Review workflow status</h2>${[['Submitted',40],['Under review',30],['Clarification',15],['Completed',15]].map(c=>`<div style="margin-bottom:12px"><div style="display:flex;justify-content:space-between"><span>${c[0]}</span><b>${c[1]}%</b></div><div class="bar"><i style="width:${c[1]}%;background:var(--gd)"></i></div></div>`).join('')}<p class="mu">Average readiness: <b>78 / 100</b> (illustrative)</p></div></div>`}};
+function rows(){let l=S.cases.map((x,i)=>({...x,i}));if(S.cur==0||1)l[0].st=S.rs;l=l.filter(x=>x.i>-1&&(S.flt=='All'||x.st==S.flt)&&(x.mf+x.api).toLowerCase().includes(S.q.toLowerCase()));l.sort((a,b)=>S.srt=='score'?b.s-a.s:a.id.localeCompare(b.id));
+ return l.map(x=>`<tr class="row" data-a="review" data-p="${x.i}"><td><b>${x.mf}</b><div class="mu sm">${x.id}</div></td><td>${x.api}</td><td>${x.d}</td><td><b>${x.i==0?score():x.s}</b>/100</td><td>${stch(x.st)}</td></tr>`).join('')||'<tr><td colspan="5" class="mu">No dossiers match.</td></tr>'}
+const A={
+go(p){S.view=p},portal(p){S.portal=p=='bank'?'bank':'mf';S.view=p=='bank'?'b-dash':'m-dash'},
+switch(){S.portal=S.portal=='bank'?'mf':'bank';S.view=S.portal=='bank'?'b-dash':'m-dash'},
+open(i){S.cur=+i;S.view='m-docs'},review(i){S.cur=+i;S.view='b-review'},
+ex(i){S.sel=+i;S.view='m-ex'},rm(i){S.docs[i].n='';S.docs[i].s='missing'},
+add(i){const d=S.docs[i];d.n=['PO_PF-2026-001.pdf','CoA_B-2026-014.pdf','GMP_Meridian.pdf','DGDA_Import_Permit.pdf','Supporting_Record_Rev2.pdf'][i];d.s='ok'},
+addDoc(){const i=S.docs.findIndex(d=>!d.n);if(i>-1)A.add(i)},
+create(){S.cases.unshift({id:'PF-2026-005',mf:'Bengal Therapeutics Ltd.',api:'Paracetamol',sup:'Meridian API Exports',or:'India',q:'3,000 kg',v:'USD 28,000',s:55,st:'Draft',d:'05 Dec 2026'});S.view='m-docs'},
+gen(){S.gen=true},print(){window.print()},
+share(){if(S.rs!='Clarification Requested'){S.rs='Submitted for Review';S.hist.unshift(['05 Dec 2026','Dossier shared with Aurum Commercial Bank (simulated)'])}S.view='m-dossier'},
+respond(){S.docs[4].n='Supporting_Record_Rev2.pdf';S.docs[4].s='ok';S.rs='Submitted for Review';S.hist.unshift(['Just now','Manufacturer uploaded the requested supporting record'])},
+stat(p){S.rs=p;S.hist.unshift(['Just now','Status changed to '+p])},
+req(){S.rs='Clarification Requested';S.docs[4].n='';S.docs[4].s='missing';S.hist.unshift(['Just now','Reviewer requested additional supporting record'])},
+cmt(){const v=document.getElementById('cm').value.trim();if(v)S.cmt.unshift(v)},
+reset(){S=fresh();S.portal=S.portal},};
+function draw(){document.getElementById('root').innerHTML=S.view=='land'?V.land():shell(V[S.view]())}
+document.addEventListener('click',e=>{const t=e.target.closest('[data-a]');if(!t||['INPUT','SELECT','TEXTAREA'].includes(t.tagName))return;const k=t.dataset.a;if(k=='reset'){const p=S.portal,v=S.view;S=fresh();S.portal=p;S.view=p?(p=='bank'?'b-dash':'m-dash'):'land';draw();return}A[k](t.dataset.p);draw();window.scrollTo(0,0)});
+document.addEventListener('input',e=>{const t=e.target;if(t.dataset.a=='edit')S.ex[t.dataset.p]=t.value;if(t.dataset.a=='q'){S.q=t.value;document.getElementById('tb').innerHTML=rows()}});
+document.addEventListener('change',e=>{const t=e.target;if(t.dataset.a=='flt'||t.dataset.a=='srt'){S[t.dataset.a]=t.value;document.getElementById('tb').innerHTML=rows()}});
+draw();
+</script></body></html>
