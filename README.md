@@ -12,7 +12,7 @@ PharmaFlow transforms fragmented pharmaceutical procurement documentation into s
 
 | Resource | Link |
 |---|---|
-| Live Frontend Prototype | [Insert deployed URL] |
+| Live Frontend Prototype | (https://pharma-flow-elysyn.vercel.app/) |
 | Pitch Video (YouTube) | [Insert YouTube URL] |
 | Pitch Deck (Google Drive) | [Insert Google Drive URL] |
 
